@@ -1,0 +1,29 @@
+# cursor-free-search
+
+> Grok Build desktop (formerly Cursor) search integration — keyless multi-engine web search via direct MCP config, no API keys. Part of the free-search family.
+
+In plain words: this gives the Grok Build desktop IDE free web search through a local stdio MCP server.
+
+## Install
+
+- Verified path (2026-12): write `~/.cursor/mcp.json` with `{"mcpServers": {"free-search": {"command": "npx", "args": ["-y", "free-mcp-search"]}}}` then fully restart the app — the MCP panel should show a green light
+- Plugin-format installs currently fail at the desktop trust layer (authenticated-plugin handshake) — direct MCP config is the only proven path
+
+## Use
+
+- Architecture note: Agents Window inference routes through Grok Build servers (cloud relay), but MCP servers run locally — search results flow back through the agent loop fine
+- Built-in web search exists; free-search adds independent keyless failover plus the health probe
+
+## Key facts
+
+- 25 keyless engines; engines that soft-block or rate-limit cool down automatically
+- Fan-out mode (`all=true` / engine "all") queries several engines at once and ranks consensus results first
+- Honors HTTP_PROXY/HTTPS_PROXY/NO_PROXY (incl. lowercase) for engine traffic — required in CN-style networks
+- Live per-engine health probe built in — ask the agent which search engines are alive in your network
+- Zero telemetry, zero accounts, zero keys for the keyless tier; optional engine keys only widen coverage
+
+## Family links
+
+- https://github.com/terry2010/free-mcp-search — stdio MCP server shell
+- https://github.com/terry2010/free-search-core — shared engine-chain library
+- https://github.com/terry2010/free-search-cli — terminal CLI shell
