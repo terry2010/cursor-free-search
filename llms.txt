@@ -6,7 +6,7 @@ In plain words: this gives the Grok Build desktop IDE free web search through a 
 
 ## Install
 
-- Verified path (2026-12): write `~/.cursor/mcp.json` with `{"mcpServers": {"free-search": {"command": "npx", "args": ["-y", "free-mcp-search"]}}}` then fully restart the app — the MCP panel should show a green light
+- Verified path (2026-12): write `~/.cursor/mcp.json` with `{"mcpServers": {"free-search": {"command": "npx", "args": ["-y", "@free-search/mcp"]}}}` then fully restart the app — the MCP panel should show a green light
 - Plugin-format installs currently fail at the desktop trust layer (authenticated-plugin handshake) — direct MCP config is the only proven path
 
 ## Use
@@ -24,6 +24,6 @@ In plain words: this gives the Grok Build desktop IDE free web search through a 
 
 ## Family links
 
-- https://github.com/terry2010/free-mcp-search — stdio MCP server shell
+- https://github.com/terry2010/free-search-mcp — canonical stdio MCP server shell (@free-search/mcp)
 - https://github.com/terry2010/free-search-core — shared engine-chain library
 - https://github.com/terry2010/free-search-cli — terminal CLI shell
