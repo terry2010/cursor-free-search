@@ -1,29 +1,62 @@
 # cursor-free-search
 
-> Grok Build desktop (formerly Cursor) search integration — keyless multi-engine web search via direct MCP config, no API keys. Part of the free-search family.
+> Keyless multi-engine web search for Cursor — now **Grok Build** desktop (SpaceX acquired Cursor, rebranded 2026-11-30) — free_search/free_fetch/free_search_test tools via direct MCP config, no API keys. Part of the free-search family.
 
-In plain words: this gives the Grok Build desktop IDE free web search through a local stdio MCP server.
+In plain words: this gives the Cursor / Grok Build desktop IDE free web search through a local stdio MCP server — 25 keyless engines with cooldown-aware failover. The app was renamed Grok Build in late 2026; config paths and docs may still say "cursor" during the transition.
+
+## Which package?
+
+This repo is the **Cursor / Grok Build** integration — a `.cursor-plugin` format package plus a proven direct-MCP path, wrapping the canonical shell `@free-search/mcp`. Pick by host:
+
+- **Cursor / Grok Build desktop** → this repo's mcp.json, or write the MCP config directly (plugin-format installs currently fail at the desktop trust layer — see below)
+- **Cline** → `cline-free-search` · **Copilot CLI** → `copilot-free-search` · **Claude Code** → `claude-free-search` (flagship, also feeds Codex/Grok marketplaces)
+- **Junie / Vibe** → their `*-free-search` sibling repos
+- **Kilo CLI / OpenCode / pi** → `kilo-free-search` / `opencode-free-search` / `pi-free-search` (native in-process plugins, no MCP)
+- **Any other MCP host** → configure `npx -y @free-search/mcp` directly, or use the `free-search` / `free-search-cli` CLI which also has `--mcp` mode
+
+## Tool names on the wire
+
+This repo's mcp.json sets **no `FS_TOOL_*` env overrides**, so the server exposes its default names: **`free_search` / `free_fetch` / `free_search_test`**. (Siblings differ on purpose: cline/copilot/junie expose bare `search`/`fetch`/`probe`, vibe/cursor and the CLI `--mcp` modes use `free_*` defaults, the web_* shells expose `web_*`. Same engine layer — only the exposed names differ.)
+
+- `free_search(query, engine?, maxResults?, timeRange?)` — fallback chain by default; `engine` pins one id or `"all"` for consensus fan-out; `timeRange` filters recency ("24h"/"3d"/"1w"/"1mo"/ISO date)
+- `free_fetch(url, maxChars?)` — page → clean markdown
+- `free_search_test(engine?)` — live per-engine health probe
 
 ## Install
 
-- Verified path (2026-12): write `~/.cursor/mcp.json` with `{"mcpServers": {"free-search": {"command": "npx", "args": ["-y", "@free-search/mcp"]}}}` then fully restart the app — the MCP panel should show a green light
-- Plugin-format installs currently fail at the desktop trust layer (authenticated-plugin handshake) — direct MCP config is the only proven path
+- **Verified path (2026-12)**: write `~/.cursor/mcp.json` with `{"mcpServers": {"free-search": {"command": "npx", "args": ["-y", "@free-search/mcp"]}}}` then fully restart the app — the MCP panel should show a green light. (App is now Grok Build; if the config dir migrated, use the path shown in the app's MCP settings.)
+- **Plugin-format installs currently fail** at the desktop trust layer (authenticated-plugin handshake) — direct MCP config is the only proven path today.
+- Pin policy: floating `@free-search/mcp` (no version) tracks shell updates; pin `@x.y.z` for a frozen snapshot.
 
 ## Use
 
-- Architecture note: Agents Window inference routes through Grok Build servers (cloud relay), but MCP servers run locally — search results flow back through the agent loop fine
-- Built-in web search exists; free-search adds independent keyless failover plus the health probe
+- Architecture note: agent inference routes through Grok Build servers (cloud relay), but MCP servers run locally — search results flow back through the agent loop fine.
+- The app ships a built-in web search/Web tool; free-search adds independent keyless failover plus the health probe and consensus fan-out.
 
 ## Key facts
 
 - 25 keyless engines; engines that soft-block or rate-limit cool down automatically
-- Fan-out mode (`all=true` / engine "all") queries several engines at once and ranks consensus results first
+- Fan-out mode (`engine:"all"`) queries every healthy engine at once and ranks consensus results first — heavy weapon, use sparingly
 - Honors HTTP_PROXY/HTTPS_PROXY/NO_PROXY (incl. lowercase) for engine traffic — required in CN-style networks
+- Debug log (off by default): `npx @free-search/mcp log on|status|off` or `{"debugLog": true}` in `~/.free-search/config.json` — one toggle covers every host
 - Live per-engine health probe built in — ask the agent which search engines are alive in your network
 - Zero telemetry, zero accounts, zero keys for the keyless tier; optional engine keys only widen coverage
 
 ## Family links
 
-- https://github.com/terry2010/free-search-mcp — canonical stdio MCP server shell (@free-search/mcp)
-- https://github.com/terry2010/free-search-core — shared engine-chain library
-- https://github.com/terry2010/free-search-cli — terminal CLI shell
+- https://github.com/terry2010/cursor-free-search — this repo
+- https://github.com/terry2010/free-search — flagship CLI + `--mcp`
+- https://github.com/terry2010/free-search-cli · free-web-search — CLI twins
+- https://github.com/terry2010/free-search-core — shared engine-chain library (single source of truth)
+- https://github.com/terry2010/free-search-mcp — canonical MCP shell `@free-search/mcp` (this repo wraps it)
+- https://github.com/terry2010/free-mcp-search — unscoped MCP shell alias
+- https://github.com/terry2010/websearch-mcp — `@websearch/mcp` / `@websearch/cli` web_* shells
+- https://github.com/terry2010/claude-free-search — flagship host plugin (Claude Code + Codex/Grok marketplaces)
+- https://github.com/terry2010/cline-free-search · copilot-free-search · junie-free-search · vibe-free-search — other host integrations
+- https://github.com/terry2010/kilo-free-search · opencode-free-search · pi-free-search — native in-process plugins
+
+## Links
+
+- README: https://github.com/terry2010/cursor-free-search#readme
+- Install guide for agents: https://github.com/terry2010/cursor-free-search/blob/main/llms-install.md
+- Issues: https://github.com/terry2010/cursor-free-search/issues
