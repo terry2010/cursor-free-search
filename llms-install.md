@@ -35,7 +35,7 @@ Write `~/.cursor/mcp.json` (create it if missing — merge into existing `mcpSer
   "mcpServers": {
     "free-search": {
       "command": "npx",
-      "args": ["-y", "@free-search/mcp"]
+      "args": ["-y", "@free-search/mcp@0.5.2"]
     }
   }
 }
@@ -59,6 +59,6 @@ After restart, ask yourself to run a probe: "which search engines are alive in m
 
 - **Cline** → `cline-free-search` · **Copilot CLI** → `copilot-free-search` · **Claude Code** → `claude-free-search` · **Junie** → `junie-free-search` · **Vibe** → `vibe-free-search`
 - **Kilo CLI / OpenCode / pi** → `kilo-free-search` / `opencode-free-search` / `pi-free-search` (native plugins)
-- **Any other MCP host** → `npx -y @free-search/mcp` directly
+- **Any other MCP host** → `npx -y @free-search/mcp@0.5.2` directly
 - **Terminal** → `free-search-cli` (canonical CLI — same `free-search` command; `npx -y free-search-cli` is bin-collision-immune)
 - Family map: https://github.com/terry2010/cursor-free-search/blob/main/llms.txt (full repo list)

@@ -19,12 +19,12 @@ Add the MCP server directly in the app's `mcp.json` (verified path — plugin-fo
 ```json
 {
   "mcpServers": {
-    "free-search": { "command": "npx", "args": ["-y", "@free-search/mcp"] }
+    "free-search": { "command": "npx", "args": ["-y", "@free-search/mcp@0.5.2"] }
   }
 }
 ```
 
-Requires Node.js — the MCP server runs via `npx -y @free-search/mcp` (canonical shell). Then fully restart the app; the MCP panel should show `free-search` connected.
+Requires Node.js — the MCP server runs via `npx -y @free-search/mcp@0.5.2` (canonical shell). Then fully restart the app; the MCP panel should show `free-search` connected.
 
 ## What you get
 
