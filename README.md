@@ -36,6 +36,32 @@ Requires Node.js — the MCP server runs via `npx -y @free-search/mcp@0.5.2` (ca
 
 Plus a bundled **consensus-search skill** teaching the agent when multi-engine verification matters — and when it doesn't (breaking news favors single-engine freshness).
 
+## Data routing — where your queries go
+
+Only the **query text** you ask the agent to search (plus an optional language/market hint) leaves your machine — the same exposure as typing into any search box, minus cookies and tracking. No API keys are sent unless you configure them; there is no account and no telemetry of ours. `fetch` retrieves the URL you give it directly.
+
+**Default fallback chain** — keyless engines, no signup, tried in order until one answers:
+
+| Engine | Endpoint(s) |
+|---|---|
+| Bing | `bing.com/search` (public results page) |
+| DuckDuckGo | `html.duckduckgo.com`, `lite.duckduckgo.com` |
+| AnySearch | `api.anysearch.com` |
+| Exa | `api.exa.ai`, `mcp.exa.ai` |
+| Keenable | `api.keenable.ai` |
+| Firecrawl | `api.firecrawl.dev` |
+| Parallel | `api.parallel.ai`, `search.parallel.ai` |
+| You.com | `api.you.com` free tier, `ydc-index.io` |
+| Tavily | `api.tavily.com` |
+
+**Opt-in SERP engines** (`serp` mode — public CN search pages): `baidu.com`, `so.com` (360), `sogou.com`, `wx.sogou.com` (WeChat articles), `so.toutiao.com`.
+
+**Keyed engines** — skipped entirely unless you set their env key yourself: Zhihu (`developer.zhihu.com`), Baidu Qianfan (`qianfan.baidubce.com`), Doubao (`open.feedcoopapi.com`), Aliyun DashScope (`dashscope.aliyuncs.com`), Zhipu (`open.bigmodel.cn`), Bocha (`api.bochaai.com`), Metaso (`metaso.cn`).
+
+**Special cases**: SearXNG runs only against an instance you configure (`searxngUrl`) or the bundled public-instance list (opnxng.com, priv.au, searx.be, searx.tiekoetter.com, search.inetol.net, paulgo.io); TinyFish (`api.search.tinyfish.ai`) is available as an extra opt-in engine.
+
+**Your controls**: pin one engine per call (`engine` param), reorder or disable engines via `chain`/`disabledEngines` in `~/.free-search/config.json`, repoint any endpoint through its `FS_*_URL` env var, or route through your own proxy. Each endpoint is a separate third-party service governed by its own privacy policy — queries sent to them carry the same exposure as any web request.
+
 ## Why use this when the app has a built-in Web tool?
 
 - **Consensus** — the built-in Web tool is one pipeline. It can't answer "how many independent engines agree on this?" — the strongest cheap trust signal for API signatures, version facts, security-sensitive answers.
