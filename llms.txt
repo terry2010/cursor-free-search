@@ -12,7 +12,7 @@ This repo is the **Cursor / Grok Build** integration — a `.cursor-plugin` form
 - **Cline** → `cline-free-search` · **Copilot CLI** → `copilot-free-search` · **Claude Code** → `claude-free-search` (flagship, also feeds Codex/Grok marketplaces)
 - **Junie / Vibe** → their `*-free-search` sibling repos
 - **Kilo CLI / OpenCode / pi** → `kilo-free-search` / `opencode-free-search` / `pi-free-search` (native in-process plugins, no MCP)
-- **Any other MCP host** → configure `npx -y @free-search/mcp@0.5.2` directly, or use the `free-search` / `free-search-cli` CLI which also has `--mcp` mode
+- **Any other MCP host** → configure `npx -y @free-search/mcp@0.5.4` directly, or use the `free-search` / `free-search-cli` CLI which also has `--mcp` mode
 
 ## Tool names on the wire
 
@@ -24,9 +24,9 @@ This repo's mcp.json sets **no `FS_TOOL_*` env overrides**, so the server expose
 
 ## Install
 
-- **Verified path (2026-12)**: write `~/.cursor/mcp.json` with `{"mcpServers": {"free-search": {"command": "npx", "args": ["-y", "@free-search/mcp@0.5.2"]}}}` then fully restart the app — the MCP panel should show a green light. (App is now Grok Build; if the config dir migrated, use the path shown in the app's MCP settings.)
+- **Verified path (2026-12)**: write `~/.cursor/mcp.json` with `{"mcpServers": {"free-search": {"command": "npx", "args": ["-y", "@free-search/mcp@0.5.4"]}}}` then fully restart the app — the MCP panel should show a green light. (App is now Grok Build; if the config dir migrated, use the path shown in the app's MCP settings.)
 - **Plugin-format installs currently fail** at the desktop trust layer (authenticated-plugin handshake) — direct MCP config is the only proven path today.
-- Pin policy: this plugin pins `@free-search/mcp@0.5.2` for reproducible installs; bump the pin on each canonical-shell release
+- Pin policy: this plugin pins `@free-search/mcp@0.5.4` for reproducible installs; bump the pin on each canonical-shell release
 
 ## Use
 
@@ -38,7 +38,7 @@ This repo's mcp.json sets **no `FS_TOOL_*` env overrides**, so the server expose
 - 25 keyless engines; engines that soft-block or rate-limit cool down automatically
 - Fan-out mode (`engine:"all"`) queries every healthy engine at once and ranks consensus results first — heavy weapon, use sparingly
 - Honors HTTP_PROXY/HTTPS_PROXY/NO_PROXY (incl. lowercase) for engine traffic — required in CN-style networks
-- Debug log (off by default): `npx @free-search/mcp@0.5.2 log on|status|off` or `{"debugLog": true}` in `~/.free-search/config.json` — one toggle covers every host
+- Debug log (off by default): `npx @free-search/mcp@0.5.4 log on|status|off` or `{"debugLog": true}` in `~/.free-search/config.json` — one toggle covers every host
 - Live per-engine health probe built in — ask the agent which search engines are alive in your network
 - Zero telemetry, zero accounts, zero keys for the keyless tier; optional engine keys only widen coverage
 

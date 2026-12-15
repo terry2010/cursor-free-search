@@ -6,7 +6,7 @@
 [![llms.txt](https://img.shields.io/badge/llms.txt-agent--readable-purple)](llms.txt)
 
 
-**Zero-config web search for Cursor — now Grok Build.** 25 keyless engines with failure-aware fallback, cross-engine consensus verification, page fetching, and live engine health probes. No API key. No account. Works with any model. *(Unofficial community plugin, not affiliated with SpaceX or the original Cursor team.)*
+**Zero-config web search for Cursor — now Grok Build.** 25 keyless engines with failure-aware fallback, cross-engine consensus ranking, page fetching, and live engine health probes. No API key. No account. Works with any model. *(Unofficial community plugin, not affiliated with SpaceX or the original Cursor team.)*
 
 > **Naming note**: SpaceX acquired Cursor and rebranded the app **Grok Build** (announced 2026-11-30). This repo keeps the `cursor-` name and `~/.cursor/` paths still work during the transition — if your install shows a different config location, follow the app's MCP settings.
 
@@ -19,12 +19,12 @@ Add the MCP server directly in the app's `mcp.json` (verified path — plugin-fo
 ```json
 {
   "mcpServers": {
-    "free-search": { "command": "npx", "args": ["-y", "@free-search/mcp@0.5.2"] }
+    "free-search": { "command": "npx", "args": ["-y", "@free-search/mcp@0.5.4"] }
   }
 }
 ```
 
-Requires Node.js — the MCP server runs via `npx -y @free-search/mcp@0.5.2` (canonical shell). Then fully restart the app; the MCP panel should show `free-search` connected.
+Requires Node.js — the MCP server runs via `npx -y @free-search/mcp@0.5.4` (canonical shell). Then fully restart the app; the MCP panel should show `free-search` connected.
 
 ## What you get
 
@@ -34,7 +34,7 @@ Requires Node.js — the MCP server runs via `npx -y @free-search/mcp@0.5.2` (ca
 | `free_fetch` | Fetch any URL → clean markdown of the main content. |
 | `free_search_test` | Live probe: per-engine latency, result counts, failure classes (quota/bot-wall/region). |
 
-Plus a bundled **consensus-search skill** teaching the agent when multi-engine verification matters — and when it doesn't (breaking news favors single-engine freshness).
+Plus a bundled **consensus-search skill** teaching the agent when cross-engine consensus matters — and that engine agreement alone never verifies a claim — and when it doesn't (breaking news favors single-engine freshness).
 
 ## Data routing — where your queries go
 
@@ -60,7 +60,7 @@ Only the **query text** you ask the agent to search (plus an optional language/m
 
 **Special cases**: SearXNG runs only against an instance you configure (`searxngUrl`) or the bundled public-instance list (opnxng.com, priv.au, searx.be, searx.tiekoetter.com, search.inetol.net, paulgo.io); TinyFish (`api.search.tinyfish.ai`) is available as an extra opt-in engine.
 
-**Your controls**: pin one engine per call (`engine` param), reorder or disable engines via `chain`/`disabledEngines` in `~/.free-search/config.json`, repoint any endpoint through its `FS_*_URL` env var, or route through your own proxy. Each endpoint is a separate third-party service governed by its own privacy policy — queries sent to them carry the same exposure as any web request.
+**Your controls**: pin one engine per call (`engine` param), reorder or disable engines via `chain`/`disabledEngines` in `~/.free-search/config.json` (loaded at server start — restart the host to apply), repoint any endpoint through its `FS_*_URL` env var, or route through your own proxy. Each endpoint is a separate third-party service governed by its own privacy policy — queries sent to them carry the same exposure as any web request.
 
 ## Why use this when the app has a built-in Web tool?
 
